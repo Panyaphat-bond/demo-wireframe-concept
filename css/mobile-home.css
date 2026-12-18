@@ -43,13 +43,14 @@
 .mobile-home-offer-tag { position: absolute; inset: auto auto 8px 8px; padding: 3px 6px; border-radius: 4px; background: #161616; color: #fff; font-size: 12px; }
 .mobile-home-selection p { margin: 6px 0 0; font-size: 13px; }
 
-.mobile-claim { position: absolute; z-index: 2; inset: 0; display: grid; align-items: end; background: #0009; }
+.mobile-claim { position: absolute; z-index: 2; inset: 0; display: grid; align-items: end; background: #0009; color: #fff; font: 14px/1.35 system-ui, sans-serif; }
 .mobile-claim-sheet { display: grid; gap: 12px; max-height: 100%; overflow: auto; padding: 24px 20px; border-radius: 18px 18px 0 0; background: #242424; }
-.mobile-home .mobile-claim-sheet h2 { margin: 0; font-size: 24px; letter-spacing: normal; }
+.mobile-claim-sheet h2 { margin: 0; font-size: 24px; letter-spacing: normal; }
+.mobile-claim-sheet button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .mobile-claim-sheet p { margin: 0 0 8px; }
-.mobile-home .mobile-claim-confirm { justify-content: center; min-height: 46px; border-radius: 8px; background: #eee; color: #141414; font-weight: 700; }
+.mobile-claim-sheet .mobile-claim-confirm { justify-content: center; min-height: 46px; border-radius: 8px; background: #eee; color: #141414; font-weight: 700; }
 .mobile-claim-sheet ul { margin: 0 0 8px; padding-inline-start: 20px; line-height: 1.6; }
-.mobile-home .mobile-claim-back { justify-self: end; width: 32px; height: 32px; font-size: 24px; }
+.mobile-claim-sheet .mobile-claim-back { justify-self: end; width: 32px; height: 32px; font-size: 24px; }
 .mobile-claim[data-step="otp"] { align-items: stretch; background: #000; }
 .mobile-claim .mobile-player-otp { position: relative; background: #000; }
 .mobile-claim .mobile-player-otp::after { position: absolute; bottom: 8px; left: 50%; width: 144px; height: 5px; border-radius: 99px; background: #ffffff66; transform: translateX(-50%); content: ""; }

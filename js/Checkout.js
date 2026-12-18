@@ -178,6 +178,54 @@ export function ConfirmSubscription({ primaryRef, onNext, onBack }) {
     ),
   )
 }
+export function MobileRedeem({ offer, onClose, onRedeem }) {
+  const [step, setStep] = useState('terms')
+  const action = useRef(null)
+  useLayoutEffect(() => {
+    action.current?.focus({ preventScroll: true })
+  }, [step])
+  return h(
+        'div',
+        {
+          className: 'mobile-claim',
+          'data-step': step,
+          role: 'dialog',
+          'aria-modal': 'true',
+          'aria-label': step === 'terms' ? 'Offer terms' : 'Redeem with OTP',
+          onKeyDown: (event) => {
+            if (event.key !== 'Escape') return
+            if (step === 'otp') setStep('terms')
+            else onClose()
+          },
+        },
+        step === 'terms'
+          ? h(
+              'section',
+              { className: 'mobile-claim-sheet' },
+              h('button', { className: 'mobile-claim-back', type: 'button', 'aria-label': 'Close offer', onClick: onClose }, '×'),
+              h('h2', null, offer.title),
+              h('p', null, 'Free for 3 months'),
+              h(
+                'ul',
+                null,
+                h('li', null, 'For AIS Postpaid customers'),
+                h('li', null, '1 redemption per account'),
+                h('li', null, 'THB 99/month after the free period until you cancel'),
+                h('li', null, 'Valid until 31 Jan 2027'),
+              ),
+              h('p', null, 'Mobile Number: 092-XXX-6953'),
+              h('button', { className: 'mobile-claim-confirm', type: 'button', ref: action, onClick: () => setStep('otp') }, 'Redeem'),
+            )
+          : h(OtpEntry, {
+              primaryRef: action,
+              offer: { title: offer.title, phone: '092-XXX-6953' },
+              mobileOffer: { price: offer.price, detail: 'Then THB 99/month until you cancel.' },
+              onBack: () => setStep('terms'),
+              onNext: onRedeem,
+            }),
+      )
+}
+
 export function OtpEntry({
   primaryRef,
   onBack,

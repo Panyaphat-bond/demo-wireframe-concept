@@ -6,7 +6,8 @@ import {
   useRef,
   useState,
 } from './dom.js'
-import { PackageOfferFlow, SportsImage } from './SportsMain.js'
+import { MobileRedeem } from './Checkout.js'
+import { PackageOfferFlow, packages, SportsImage } from './SportsMain.js'
 const previewSeconds = 5
 const options = [
   {
@@ -66,6 +67,7 @@ export default function LivePreviewPlayer({
     (option) => option.id !== 'offer' || !offerClaimed,
   )
   const canContinue = selected !== 'ad' || adsLeft > 0
+  const mobileRedeem = mobile && otp && selected === 'offer'
   const offerAction = selected === 'offer' ? 'Redeem' : 'Continue'
   useLayoutEffect(() => {
     if (!mobile) return
@@ -205,6 +207,7 @@ export default function LivePreviewPlayer({
       className:
         'sports-main live-preview-player' +
         (mobile ? ' mobile-live-player' : ''),
+      inert: mobileRedeem,
       'aria-label': expired
         ? heading
         : (unlocked ? 'Player · ' : 'Live preview · ') + title,
@@ -767,6 +770,16 @@ export default function LivePreviewPlayer({
                   ),
             ),
   )
+  if (mobileRedeem)
+    return h(Fragment, null, screen, h(MobileRedeem, {
+      offer: packages[0],
+      onClose: () => setOtp(false),
+      onRedeem: () => {
+        setOtp(false)
+        setUnlocked(true)
+        onClaimOffer()
+      },
+    }))
   return h(PackageOfferFlow, {
     active: otp,
     mobile,
