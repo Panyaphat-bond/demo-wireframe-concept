@@ -1498,7 +1498,7 @@ export default function SportsMain({
         featured.length > 0 &&
           h(ChampionsRail, {
             items: featured,
-            focused: sectionBackground === 'champions',
+            focused: championsFocused,
             navigationFor: (index) => rowNavigation('champions', index),
             onChoose: onOpenMatch,
           }),
