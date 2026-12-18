@@ -25,8 +25,8 @@ const offer = packages[0]
 const offerTitle = offer.title + ' · ' + offer.price
 const sportsSlides = promotions.map((promotion) => promotion.title)
 const heroSlides = [
-  offerTitle,
   'Godzilla vs Kong',
+  offerTitle,
   'UEFA Champions League',
   'Short Drama',
 ]
@@ -277,7 +277,7 @@ export default function MobileHome({
   const slides = sports
     ? sportsSlides
     : offerClaimed
-      ? heroSlides.slice(1)
+      ? heroSlides.filter((title) => title !== offerTitle)
       : heroSlides
   const [reminded, setReminded] = useState(false)
   const replayLabel =
@@ -382,6 +382,7 @@ export default function MobileHome({
     'article',
     {
       className: 'mobile-home',
+      'data-home-landing': !sports && !detailTitle,
       'aria-label': matchDetail
         ? 'Mobile Match Detail'
         : teamDetail
@@ -414,10 +415,17 @@ export default function MobileHome({
         : h(
             'header',
             { className: 'mobile-home-header' },
+            !sports && h(
+              'div',
+              { className: 'mobile-home-status', 'aria-hidden': 'true' },
+              h('span', null, '9:30'),
+              h('span', { className: 'mobile-home-camera' }),
+              h('span', null, '◢ ▮'),
+            ),
             h(
               'div',
               { className: 'mobile-home-top' },
-              h('strong', null, 'AIS PLAY'),
+              h('strong', null, !sports && h('span', { 'aria-hidden': 'true' }, '▷ '), 'AIS PLAY'),
               h(
                 'div',
                 { className: 'mobile-home-tools' },
