@@ -368,9 +368,10 @@
 }
 
 .sports-channel-placeholder { top: 4px; right: 4px; width: 40px; height: 40px; border-radius: 5px; }
-.sports-live-icon { right: 5px; bottom: 5px; width: 64px; height: 32px; }
+.sports-fixture-media > :is(.sports-live-icon, .sports-time) { left: 50%; transform: translateX(-50%); }
+.sports-live-icon { bottom: 5px; width: 64px; height: 32px; }
 .sports-time {
-  right: 12px;
+  white-space: nowrap;
   bottom: 0;
   border-radius: 6px 6px 0 0;
   padding: 9px 16px;

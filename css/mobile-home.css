@@ -65,10 +65,9 @@
 .mobile-fixture-premium, .mobile-fixture-channel { position: absolute; top: 5px; width: 22px; height: 22px; border-radius: 4px; }
 .mobile-fixture-premium { left: 5px; padding: 3px; background: #222d; }
 .mobile-fixture-channel { right: 5px; background: #ddd; }
-.mobile-fixture-live, .mobile-fixture-time { position: absolute; bottom: 5px; }
-.mobile-fixture-live { right: 5px; }
+.mobile-fixture-live, .mobile-fixture-time { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); }
 .mobile-fixture-live img { width: 32px; }
-.mobile-fixture-time { left: 50%; transform: translateX(-50%); padding: 3px 6px; border-radius: 4px; background: #242a30; white-space: nowrap; font-size: 11px; }
+.mobile-fixture-time { padding: 3px 6px; border-radius: 4px; background: #242a30; white-space: nowrap; font-size: 11px; }
 .mobile-fixture-time b { padding-inline: 2px; border-radius: 2px; background: #eee; color: #111; }
 .mobile-fixture-card strong, .mobile-home-track .mobile-fixture-card > .mobile-fixture-date { padding: 0 6px; font-size: 12px; }
 .mobile-home-track .mobile-fixture-card > .mobile-fixture-date { display: flex; justify-content: space-between; padding-bottom: 7px; color: #ddd; font-size: 11px; }
