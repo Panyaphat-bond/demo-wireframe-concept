@@ -77,7 +77,7 @@
 
 .mobile-home-rail[data-kind="sports"] { --tile-width: 116px; --tile-height: 48px; }
 .mobile-home-rail[data-kind="team"] { --tile-width: 108px; --tile-height: 108px; }
-.mobile-home-rail[data-kind="deals"] { --tile-width: 128px; --tile-height: 128px; }
+.mobile-home-rail[data-kind="deals"] { --tile-width: 220px; --tile-height: 124px; }
 .mobile-home-rail[data-kind="sports"] [aria-pressed="true"] .mobile-home-tile { background: #eee; color: #151515; }
 
 .mobile-home-header {

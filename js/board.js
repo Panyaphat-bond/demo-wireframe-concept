@@ -576,23 +576,6 @@ function Board() {
               ),
             ),
           ),
-          h(
-            'div',
-            { className: 'screen-list' },
-            h('h3', null, 'Screens'),
-            steps.map((id, index) =>
-              h(
-                'button',
-                {
-                  key: id,
-                  'aria-current': screen === id ? 'step' : void 0,
-                  onClick: () => selectScreen(id),
-                },
-                h('span', null, String(index + 1).padStart(2, '0')),
-                titles[id],
-              ),
-            ),
-          ),
         ),
         h(
           'section',

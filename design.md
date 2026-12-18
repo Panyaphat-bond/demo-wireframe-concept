@@ -49,7 +49,7 @@
 | Channel | 180 × 180, โลโก้ 96 อยู่กึ่งกลาง | 108 × 108, วงกลม | รายการทีวีล่าสุดและช่องทีวี |
 | Sport category | กว้างอย่างน้อย 180 × สูง 130, radius 8, ไอคอน 48 | 116 × 48, radius 8 | กรอง rail ตามประเภทกีฬา |
 | Home menu และ OTT | เมนู 397 × 100, OTT 248 × 145 | ใช้แถบเมนูใน header | ทางลัดเข้าหมวดและแอป |
-| Hot Deals | 220 × 220, radius 12 | Sports 128 × 128, Home 200 × 114 | ข้อเสนอและแพ็กเกจ |
+| Hot Deals | 356 × 200, radius 12 | 220 × 124 | ข้อเสนอและแพ็กเกจ |
 | Match Schedule | 416 × 234, radius 20, label 20 | 200 × 114 แบบ landscape เมื่อเปิด toggle | ทางเข้าตารางระดับกีฬา ปิดไว้ตอนเริ่ม |
 | Home feature banner | 1608 × 400 | — | แบนเนอร์ใน feed แยกจาก Hero |
 | Home tall poster | 224 × 336 | — | rail Grab The Mic |

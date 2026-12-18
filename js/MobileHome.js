@@ -115,7 +115,7 @@ export const mobileRows = [
   },
   {
     title: 'ฮอทดีล',
-    kind: 'landscape',
+    kind: 'deals',
     items: [offer, ...placeholders('Hot Deal'), seeAllPackages],
   },
   {

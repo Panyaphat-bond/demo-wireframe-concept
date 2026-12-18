@@ -534,10 +534,10 @@
 .sports-decor.pack-shine-c { top: 12%; right: -18%; }
 .sports-decor.pack-shadow-a { bottom: -52%; left: 0; }
 .sports-decor.pack-shadow-b { top: -61%; right: 0; }
-.sports-main .sports-package { width: 220px; min-height: 294px; }
+.sports-main .sports-package { width: 356px; min-height: 274px; }
 .sports-package-art {
   position: relative;
-  height: 220px;
+  height: 200px;
   margin-bottom: 4px;
   overflow: hidden;
   border-radius: 12px;
