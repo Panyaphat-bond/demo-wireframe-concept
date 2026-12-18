@@ -1,22 +1,28 @@
-# PLAY Prototype Board
+# PLAY TV & Mobile Wireframes
 
-React and Vite prototype for usability testing. See [design.md](design.md) for the TV and Mobile wireframe specifications.
+Standalone HTML, CSS and browser JavaScript. The starting point is React prototype commit `a3dcf6e`. This folder contains the Home and Sports wireframes for TV and Mobile.
 
 ## Run locally
 
+From this folder, start any static HTTP server. For example:
+
 ```sh
-npm ci
-npm run dev
+python3 -m http.server 5180 --bind 127.0.0.1
 ```
 
-- [Full board](http://127.0.0.1:5173/)
-- [TV and Mobile wireframes only](http://127.0.0.1:5173/?view=wireframe)
-- [Open Mobile Sports directly](http://127.0.0.1:5173/?view=wireframe&device=mobile&flow=sports&screen=sports-main)
+Open [TV Sports](http://127.0.0.1:5180/?view=wireframe&device=tv&flow=sports&screen=sports-main) or [Mobile Home](http://127.0.0.1:5180/?view=wireframe&device=mobile&flow=home&screen=home). The browser loads the JavaScript modules over HTTP. There is no npm install or build step.
 
-The wireframe view shows Home and Sports with both device selectors, IA and Share. Its package shortcuts open the lo-fi Package / Offer / Points screen. The full board also includes the purchase and activation demos. Both views use one build. The wireframe URL limits what the board displays and is public if the deployment is public.
+## Edit and host
 
-## Publish or update
+- `index.html` loads the styles and starts the board. `js/board.js` manages links, device switching, remote keys and return-to-card navigation.
+- `js/TvHome.js`, `js/SportsMain.js` and `js/MobileHome.js` contain the rails, card data and render functions. `js/MatchDetail.js`, `js/LivePreviewPlayer.js` and `js/Checkout.js` contain the detail, player and mock OTP interactions.
+- `js/dom.js` applies those render functions to native DOM elements and preserves focus and scroll during updates.
+- `css/` and `assets/` contain the styles and local images. See [design.md](design.md) for layout and interaction rules.
 
-Connect the GitHub repository to the hosting project if it is not connected already. For a Vite deployment, use `npm ci` to install, `npm run build` to build, and `dist` as the output directory. Keep using the same production domain after updates.
+Publish the folder as a static site with `index.html` at the site root. Relative script, stylesheet and image paths also support hosting under a repo subpath. Share from the board for links scoped to a device, flow, screen, league or team. Match details opened directly from a Share link show the sample match, as in the source prototype.
 
-Share the production root followed by `/?view=wireframe` for the wireframe board. Use **Share** in the board for a link to a flow or screen. Commit and push changes to the production branch to update the same URLs. The repository contains source files, a lockfile, and mock assets. Generated output, local environment files and hosting metadata are ignored.
+## Try the prototype
+
+On TV, use arrow keys or numpad 8/2/4/6, Enter or numpad 5, and Escape. Mobile uses taps and horizontal and vertical scrolling. In Sports settings, toggle Match Schedule and League LIVE. On TV, choose A, B or C to try the Sports Main entry variants.
+
+For a mock redemption, use any four digits. Reset flow restores the free offer. There is no real video playback, OTP delivery or billing.
