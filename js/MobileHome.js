@@ -21,9 +21,10 @@ import {
 } from './SportsMain.js'
 import { relatedMatchFixtures, sampleMatch } from './MatchDetail.js'
 import LivePreviewPlayer from './LivePreviewPlayer.js'
+import { OtpEntry } from './Checkout.js'
 const offer = packages[0]
 const offerTitle = offer.title + ' · ' + offer.price
-const sportsSlides = promotions.map((promotion) => promotion.title)
+const sportsSlides = [...promotions.map((promotion) => promotion.title), offerTitle]
 const heroSlides = [
   'Godzilla vs Kong',
   offerTitle,
@@ -270,15 +271,13 @@ export default function MobileHome({
   const [slide, setSlide] = useState(0)
   const [saved, setSaved] = useState([])
   const [claimStep, setClaimStep] = useState(null)
-  const [code, setCode] = useState('')
   const [toast, setToast] = useState(false)
   const [sport, setSport] = useState(returnPosition?.sport ?? 'All')
   const [menu, setMenu] = useState(sports ? 'Sports' : 'All Channels')
-  const slides = sports
-    ? sportsSlides
-    : offerClaimed
-      ? heroSlides.filter((title) => title !== offerTitle)
-      : heroSlides
+  const landingSlides = sports ? sportsSlides : heroSlides
+  const slides = offerClaimed
+    ? landingSlides.filter((title) => title !== offerTitle)
+    : landingSlides
   const [reminded, setReminded] = useState(false)
   const replayLabel =
     matchDetail?.format === 'highlights'
@@ -323,7 +322,7 @@ export default function MobileHome({
   const isSaved = saved.includes(featured)
   const promotion = sports && !detailTitle ? promotions[slide] : null
   const feed = useRef(null)
-  const confirm = useRef(null)
+  const claimAction = useRef(null)
   const claimSource = useRef(null)
   useLayoutEffect(() => {
     if (!feed.current || returnPosition?.feedTop == null) return
@@ -335,9 +334,9 @@ export default function MobileHome({
     feed.current.scrollTop = returnPosition.feedTop
     track?.children[returnPosition.mobileCard]?.focus({ preventScroll: true })
   }, [returnPosition, player])
-  useEffect(() => {
-    if (code.length === 4) confirm.current?.focus({ preventScroll: true })
-  }, [code.length])
+  useLayoutEffect(() => {
+    if (claimStep) claimAction.current?.focus({ preventScroll: true })
+  }, [claimStep])
   useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(false), 4e3)
@@ -345,12 +344,9 @@ export default function MobileHome({
   }, [toast])
   function openClaim(event) {
     claimSource.current = event.currentTarget
-    setCode('')
-    setClaimStep('otp')
+    setClaimStep('terms')
   }
-  function confirmClaim(event) {
-    event.preventDefault()
-    if (code.length !== 4) return
+  function confirmClaim() {
     onClaimOffer()
     setSlide(0)
     setClaimStep(null)
@@ -672,7 +668,7 @@ export default function MobileHome({
                     {
                       type: 'button',
                       key: title,
-                      'aria-label': title,
+                      'aria-label': title === offerTitle ? 'Redeem · ' + title : title,
                       'aria-pressed': slide === index,
                       onClick: () => setSlide(index),
                     },
@@ -783,7 +779,7 @@ export default function MobileHome({
                       h(
                         'span',
                         { className: 'mobile-home-offer-tag' },
-                        offer.offer,
+                        offer.offer + ' · Redeem',
                       ),
                   ),
                   !imageOnly &&
@@ -869,78 +865,41 @@ export default function MobileHome({
         'div',
         {
           className: 'mobile-claim',
+          'data-step': claimStep,
           role: 'dialog',
           'aria-modal': 'true',
-          'aria-labelledby': 'mobile-claim-title',
+          'aria-label': claimStep === 'terms' ? 'Offer terms' : 'Redeem with OTP',
           onKeyDown: (event) => {
-            if (event.key === 'Escape') cancelClaim()
+            if (event.key !== 'Escape') return
+            if (claimStep === 'otp') setClaimStep('terms')
+            else cancelClaim()
           },
         },
-        h(
-          'form',
-          { className: 'mobile-claim-sheet', onSubmit: confirmClaim },
-          h(
-            'button',
-            {
-              className: 'mobile-claim-back',
-              type: 'button',
-              onClick: cancelClaim,
-            },
-            '‹ Back',
-          ),
-          h('h2', { id: 'mobile-claim-title' }, offer.title),
-          h('p', null, 'ฟรี 3 เดือน หลังจากนั้น 99 บาท/เดือน จนกว่าจะยกเลิก'),
-          h('label', { htmlFor: 'mobile-claim-code' }, 'กรอกรหัส OTP 4 หลัก'),
-          h('input', {
-            id: 'mobile-claim-code',
-            autoFocus: true,
-            inputMode: 'none',
-            autoComplete: 'one-time-code',
-            value: code,
-            onChange: (event) =>
-              setCode(event.target.value.replace(/[^0-9]/g, '').slice(0, 4)),
-          }),
-          h('small', null, 'เบอร์มือถือ 092-XXX-6953'),
-          h(
-            'button',
-            {
-              className: 'mobile-claim-confirm',
-              type: 'submit',
-              ref: confirm,
-              disabled: code.length !== 4,
-            },
-            'ยืนยัน',
-          ),
-          h(
-            'div',
-            {
-              className: 'mobile-claim-keys',
-              role: 'group',
-              'aria-label': 'แป้นตัวเลข OTP',
-            },
-            '1234567890'.split('').map((digit) =>
+        claimStep === 'terms'
+          ? h(
+              'section',
+              { className: 'mobile-claim-sheet' },
+              h('button', { className: 'mobile-claim-back', type: 'button', 'aria-label': 'Close offer', onClick: cancelClaim }, '×'),
+              h('h2', null, offer.title),
+              h('p', null, 'Free for 3 months'),
               h(
-                'button',
-                {
-                  type: 'button',
-                  key: digit,
-                  onClick: () =>
-                    setCode((value) => (value + digit).slice(0, 4)),
-                },
-                digit,
+                'ul',
+                null,
+                h('li', null, 'For AIS Postpaid customers'),
+                h('li', null, '1 redemption per account'),
+                h('li', null, 'THB 99/month after the free period until you cancel'),
+                h('li', null, 'Valid until 31 Jan 2027'),
               ),
-            ),
-            h(
-              'button',
-              {
-                type: 'button',
-                'aria-label': 'ลบตัวเลข',
-                onClick: () => setCode((value) => value.slice(0, -1)),
-              },
-              '⌫',
-            ),
-          ),
-        ),
+              h('p', null, 'Mobile Number: 092-XXX-6953'),
+              h('button', { className: 'mobile-claim-confirm', type: 'button', ref: claimAction, onClick: () => setClaimStep('otp') }, 'Redeem'),
+            )
+          : h(OtpEntry, {
+              primaryRef: claimAction,
+              offer: { title: offer.title, phone: '092-XXX-6953' },
+              mobileOffer: { price: offer.price, detail: 'Then THB 99/month until you cancel.' },
+              onBack: () => setClaimStep('terms'),
+              onNext: confirmClaim,
+            }),
       ),
     toast &&
       h(
