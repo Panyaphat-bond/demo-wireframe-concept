@@ -15,7 +15,7 @@
 | ช่องว่างระหว่างการ์ดใน rail | 24 | 8 |
 | ระยะระหว่าง rail | Sports Main และ League/Team Detail ใช้ gap 60, Home ใช้ gap 24 | แต่ละ rail ใช้ margin บน 12 และล่าง 24 |
 | ช่องว่างจากหัว rail ถึง track | Margin ใต้หัว rail 12 | Margin ใต้หัว rail 8 |
-| Hero | Sports และ Home offer สูง 580 โดยมี viewport ของ rail ด้านล่างสูง 500, Home hero ปกติสูง 640 | Home และ Sports สูง 550, พื้นหลัง Home ไล่เข้มใต้ header และช่วงท้าย Hero, League/Team intro สูงอย่างน้อย 204, Match ใช้พื้นที่ภาพด้านบนสูง 200 |
+| Hero | Sports และ Home offer สูง 580 โดยมี viewport ของ rail ด้านล่างสูง 500, Home hero ปกติสูง 640 | Home และ Sports สูง 550, พื้นหลัง Home และ Sports ไล่เข้มใต้ header และช่วงท้าย Hero, League/Team intro สูงอย่างน้อย 204, Match ใช้พื้นที่ภาพด้านบนสูง 200 |
 | Detail header | League/Team สูง 110, ปุ่ม Back วงกลม 70 × 70 | Header ติดด้านบนของ feed สูงอย่างน้อย 92, มี Back 44 × 44 และไอคอน 18 |
 
 **Rail** คือหัวข้อหนึ่งรายการกับแถวการ์ดที่เลื่อนแนวนอนได้ อยู่ในหน้าที่เลื่อนแนวตั้ง การ์ดถัดไปโผล่ที่ขอบเพื่อบอกว่ายังเลื่อนได้ กันพื้นที่รอบการ์ด TV ให้กรอบ focus แสดงได้ครบโดยไม่เลื่อนตำแหน่งการ์ด และให้ text กับรูปอยู่ในกรอบเดียวกัน
