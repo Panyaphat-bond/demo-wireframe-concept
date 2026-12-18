@@ -91,9 +91,15 @@
 .mobile-home .mobile-home-header nav button { min-height: 24px; border-radius: 0; }
 .mobile-home .mobile-home-header nav button:is([aria-current], :focus-visible) { outline: none; box-shadow: inset 0 -2px #eee; }
 .mobile-home-hero[data-sales="true"] { background: #b6d7d4; }
+.mobile-home:has(.mobile-sports-promotion) .mobile-home-header {
+  background: linear-gradient(180deg, #000 34%, #000d 58%, #0009 80%, transparent);
+}
 .mobile-sports-promotion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
 .mobile-home-hero[data-sales="true"] .mobile-sports-promotion { object-position: left center; opacity: 1; }
 .mobile-home-hero::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 68%, #10101080 82%, #101010bf 91%, #101010 100%); content: ""; pointer-events: none; }
+.mobile-home-hero:has(.mobile-sports-promotion)::after {
+  background: linear-gradient(180deg, transparent 50%, #10101080 67%, #101010df 86%, #101010 98%);
+}
 .mobile-home-feature, .mobile-home-pagination { z-index: 1; }
 .mobile-home-feature p { margin: -6px 0 12px; }
 .mobile-home-hero .sports-campaign-prices { top: 138px; right: 12px; padding: 8px 10px; border-radius: 6px; background: #c6e3dde6; }
