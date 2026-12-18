@@ -85,8 +85,8 @@
 | หน้า | ลำดับหลักและพฤติกรรม |
 | --- | --- |
 | Home TV | Hero → หมวดหมู่ → แอป → รายการทีวีล่าสุด → TV Guide → Upcoming → Reminder List → UCL → League & Tournament → rail คอนเทนต์และ Hot Deals |
-| Home Mobile | Hero → ที่เพิ่งรับชมล่าสุด → ฟุตบอลถ่ายทอดสด → League & Tournament → ช่องฟรี → Upcoming → Reminder List → UCL → rail คอนเทนต์และ Hot Deals |
-| Sports Main | Sales hero → หมวดกีฬา → LIVE & Upcoming → UCL → League & Tournament → TV Guide → Highlight → Rerun → Highlight/Upcoming ของ Bundesliga, NBA และ Thai League 1 → Match Schedule เมื่อเปิด toggle → Hot Deals → ทีม → Related Content → Back to Top บน TV |
+| Home Mobile | Redeem hero ก่อนรับสิทธิ์ → ที่เพิ่งรับชมล่าสุด → ฟุตบอลถ่ายทอดสด → League & Tournament → ช่องฟรี → Upcoming → Reminder List → UCL → rail คอนเทนต์และ Hot Deals |
+| Sports Main | Sales hero → หมวดกีฬา → LIVE & Upcoming → UCL → League & Tournament → TV Guide (TV เท่านั้น) → Highlight → Rerun → Highlight/Upcoming ของ Bundesliga, NBA และ Thai League 1 → Match Schedule เมื่อเปิด toggle → Hot Deals → ทีม → Related Content → Back to Top บน TV |
 | League Detail | ชื่อลีกและ description → LIVE & Upcoming → Highlight → Rerun → Team → Highlight/Rerun ของทีมตัวอย่าง → Moments of the Week → Related Content → League & Tournament |
 | Team Detail | ชื่อทีมและ description → LIVE & Upcoming → Highlight → Rerun → Related Content ใช้ LIVE ได้หนึ่งการ์ดต่อทีมและวางไว้ก่อน Upcoming |
 | Match Detail | ชื่อแมตช์, ลีก, ช่อง, เวลา/สถานะ และ CTA → LIVE & Upcoming Match → Highlight → Rerun แยกสอง rail ตามชนิดวิดีโอ |

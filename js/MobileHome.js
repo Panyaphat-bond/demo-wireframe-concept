@@ -26,8 +26,8 @@ const offer = packages[0]
 const offerTitle = offer.title + ' · ' + offer.price
 const sportsSlides = [...promotions.map((promotion) => promotion.title), offerTitle]
 const heroSlides = [
-  'Godzilla vs Kong',
   offerTitle,
+  'Godzilla vs Kong',
   'UEFA Champions League',
   'Short Drama',
 ]
@@ -766,13 +766,11 @@ export default function MobileHome({
                       className: 'mobile-home-tile',
                       'aria-hidden': item !== offer,
                     },
-                    kind === 'guide'
-                      ? item.channel
-                      : kind === 'leagues' && item.image
-                        ? h(SportsImage, { name: item.image })
-                        : textTile || item === seeAllPackages
-                          ? label
-                          : '▧',
+                    kind === 'leagues' && item.image
+                      ? h(SportsImage, { name: item.image })
+                      : textTile || item === seeAllPackages
+                        ? label
+                        : '▧',
                     liveLeague &&
                       h('small', { className: 'sports-league-live' }, 'LIVE'),
                     item === offer &&
@@ -786,8 +784,6 @@ export default function MobileHome({
                     (textTile
                       ? h('span', { className: 'mobile-home-sr' }, label)
                       : h('span', null, label)),
-                  kind === 'guide' &&
-                    h('small', null, 'Next: ', item.next.title),
                   item.price && h('small', null, item.price),
                 )
               }),

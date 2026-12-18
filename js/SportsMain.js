@@ -1960,7 +1960,6 @@ export function mobileSportsRails(sport, showMatchSchedule) {
     highlights: ['highlight', replays],
     reruns: ['landscape', replays],
     champions: ['ucl', ucl ? leagueFixtures(getSportsLeague('champions')) : []],
-    epg: ['guide', ucl ? tvGuidePrograms : []],
     schedule: ['landscape', showMatchSchedule ? schedules : []],
     bundesligaLive: [
       'live',
